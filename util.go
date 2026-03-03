@@ -9,3 +9,12 @@ func castOrDefault[Type any](v dbus.Variant, fallback Type) Type {
 	}
 	return cast
 }
+
+func castOrDefaultPointer[Type any](v dbus.Variant, fallback *Type) *Type {
+	cast, ok := v.Value().(Type)
+	if !ok {
+		return fallback
+	}
+
+	return &cast
+}
